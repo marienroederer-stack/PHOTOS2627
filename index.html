@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noimageindex">
+<meta name="referrer" content="no-referrer">
+<title>Photos – FR Blanzat Basket</title>
+<link rel="icon" href="assets/logo.png">
+<style>
+:root{--o:#F26B1D;--o2:#ff8a3d;--k:#111;--k2:#1d1d1d;--g:#f4f1ee;--t:#222}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--g);color:var(--t)}
+header{background:var(--k);color:#fff;border-bottom:6px solid var(--o)}
+.hd{max-width:1100px;margin:auto;display:flex;align-items:center;gap:18px;padding:14px 20px}
+.hd img{width:78px;height:78px;border-radius:50%}
+.hd h1{margin:0;font-size:1.5rem;letter-spacing:.5px}
+.hd .cat{display:inline-block;background:var(--o);color:#fff;font-weight:700;font-size:.8rem;padding:3px 10px;border-radius:20px;margin-bottom:6px;text-transform:uppercase}
+.hd p{margin:4px 0 0;color:#ccc;font-size:.9rem}
+main{max-width:1100px;margin:auto;padding:22px 20px 60px}
+.intro{background:#fff;border-left:5px solid var(--o);padding:12px 16px;border-radius:6px;margin-bottom:22px;line-height:1.5}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px}
+.card{background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.08);display:flex;flex-direction:column;transition:box-shadow .2s}
+.card.on{box-shadow:0 0 0 3px var(--o),0 4px 14px rgba(242,107,29,.25)}
+.card button.th{border:0;padding:0;background:#ddd;cursor:zoom-in;aspect-ratio:4/3;overflow:hidden}
+.card img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .25s}
+.card button.th:hover img{transform:scale(1.04)}
+.row{display:flex;align-items:center;justify-content:space-between;padding:10px 12px;gap:8px}
+.row b{font-size:.95rem}
+.row label{font-size:.85rem;color:#555;display:flex;align-items:center;gap:6px}
+select{font-size:1rem;padding:5px 8px;border:2px solid #ccc;border-radius:6px;background:#fff}
+select:focus,input:focus{outline:none;border-color:var(--o)}
+.bar{position:sticky;bottom:0;background:var(--k);color:#fff;border-top:4px solid var(--o);z-index:5}
+.bar div{max-width:1100px;margin:auto;padding:12px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.bar strong{color:var(--o2);font-size:1.25rem}
+.btn{background:var(--o);color:#fff;border:0;font-weight:700;font-size:1rem;padding:10px 20px;border-radius:8px;cursor:pointer;text-decoration:none}
+.btn:hover{background:var(--o2)} .btn:disabled{opacity:.5;cursor:default}
+form{background:#fff;border-radius:10px;padding:20px 22px;margin-top:34px;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+form h2{margin-top:0;border-bottom:3px solid var(--o);padding-bottom:8px}
+.f{margin-bottom:14px} .f>label{display:block;font-weight:600;margin-bottom:5px}
+input[type=text],input[type=email]{width:100%;font-size:1rem;padding:9px 10px;border:2px solid #ccc;border-radius:6px}
+.recap{background:var(--g);border-radius:8px;padding:10px 14px;margin-bottom:14px;font-size:.95rem}
+.recap ul{margin:6px 0;padding-left:20px}
+.total{font-size:1.2rem} .total b{color:var(--o)}
+.radio label{display:flex;gap:8px;align-items:center;padding:6px 0;font-weight:400;cursor:pointer}
+.msg{padding:12px 14px;border-radius:8px;margin-top:14px;display:none}
+.msg.ok{display:block;background:#e7f7ec;border:1px solid #6c6} .msg.err{display:block;background:#fdecea;border:1px solid #e88}
+#lb{position:fixed;inset:0;background:rgba(0,0,0,.92);display:none;align-items:center;justify-content:center;z-index:50}
+#lb.open{display:flex}
+#lb img{max-width:92vw;max-height:84vh;border-radius:4px;box-shadow:0 0 40px #000}
+#lb .cap{position:absolute;bottom:18px;left:0;right:0;text-align:center;color:#fff}
+#lb .cap select{margin-left:8px}
+#lb button.nav{position:absolute;top:50%;transform:translateY(-50%);background:rgba(255,255,255,.12);color:#fff;border:0;font-size:2.4rem;width:56px;height:80px;cursor:pointer;border-radius:8px}
+#lb .prev{left:12px} #lb .next{right:12px}
+#lb .x{position:absolute;top:12px;right:16px;background:none;border:0;color:#fff;font-size:2.2rem;cursor:pointer}
+footer{text-align:center;color:#888;font-size:.8rem;padding:20px}
+@media(max-width:600px){.hd img{width:56px;height:56px}.hd h1{font-size:1.2rem}#lb button.nav{width:40px;height:60px;font-size:1.8rem}}
+
+.login{max-width:440px;margin:40px auto;background:#fff;border-radius:12px;padding:26px;box-shadow:0 4px 16px rgba(0,0,0,.1);text-align:center}
+.login img{width:120px;height:120px;border-radius:50%}
+.login h2{margin:12px 0 6px}
+.login p{color:#555;line-height:1.5}
+.login input{width:100%;font-size:1.15rem;padding:11px;border:2px solid #ccc;border-radius:8px;text-align:center;margin:8px 0 12px}
+.login .btn{width:100%}
+.login form{background:none;box-shadow:none;padding:0;margin:0}
+.hidden{display:none!important}
+.card button.th{position:relative}
+.card button.th.load::after{content:"";position:absolute;inset:0;margin:auto;width:28px;height:28px;border:3px solid #bbb;border-top-color:var(--o);border-radius:50%;animation:sp 1s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.out{background:none;border:1px solid #666;color:#ccc;border-radius:6px;padding:5px 10px;cursor:pointer;margin-left:auto}
+</style></head>
+<body>
+<header><div class="hd"><img src="assets/logo.png" alt="Logo FR Blanzat Basket">
+<div><span class="cat hidden" id="cat"></span><h1 id="titre">FR Blanzat Basket</h1>
+<p id="sous">Commande des photos de la saison</p></div>
+<button class="out hidden" id="out">Changer de code</button></div></header>
+
+<main>
+<section class="login" id="login">
+  <img src="assets/logo.png" alt="">
+  <h2>Photos de votre enfant</h2>
+  <p>Saisissez le <b>code personnel</b> transmis par le club.</p>
+  <form id="lf"><input id="code" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Votre code" aria-label="Code d'accès">
+  <button class="btn" id="lbtn">Voir les photos</button></form>
+  <div class="msg" id="lmsg"></div>
+  <p style="font-size:.85rem;margin-top:16px">Code perdu ? Écrivez à <a href="mailto:basketblanzat@gmail.com">basketblanzat@gmail.com</a></p>
+</section>
+
+<section id="app" class="hidden">
+<div class="intro">Cliquez sur une photo pour l'agrandir, puis choisissez le <b>nombre d'exemplaires</b> souhaité
+(0 à 10, 3 € la photo). Validez ensuite votre commande avec le formulaire en bas de page :
+vous recevrez une copie par email.</div>
+<div class="grid" id="grid"></div>
+<form id="cmd" novalidate>
+  <h2>Votre commande</h2>
+  <div class="recap" id="recap"></div>
+  <div class="f"><label for="parent">Nom et prénom du parent *</label>
+    <input type="text" id="parent" name="parent" required autocomplete="name"></div>
+  <div class="f"><label for="email">Email du parent *</label>
+    <input type="email" id="email" name="email" required autocomplete="email"></div>
+  <div class="f total">Montant total à régler : <b id="tot2">0,00 €</b></div>
+  <div class="f radio"><label style="font-weight:600">Mode de règlement *</label><label><input type="radio" name="reglement" value="Espèces (prévoir l&#x27;appoint)" required> Espèces (prévoir l&#x27;appoint)</label><label><input type="radio" name="reglement" value="Chèque à l&#x27;ordre du FR BLANZAT BASKET" required> Chèque à l&#x27;ordre du FR BLANZAT BASKET</label><label><input type="radio" name="reglement" value="Carte bancaire (à un entraînement ou à la buvette du club)" required> Carte bancaire (à un entraînement ou à la buvette du club)</label></div>
+  <input type="text" name="website" style="display:none" tabindex="-1" autocomplete="off">
+  <button class="btn" type="submit" id="send">Envoyer la commande</button>
+  <div class="msg" id="msg"></div>
+</form>
+</section>
+</main>
+<div class="bar hidden" id="bar"><div><span><span id="nb">0</span> photo(s) · Total : <strong id="tot">0,00 €</strong></span>
+<a class="btn" href="#cmd">Commander ↓</a></div></div>
+<footer>FR Blanzat Basket · <a href="mailto:basketblanzat@gmail.com">basketblanzat@gmail.com</a></footer>
+
+<div id="lb" role="dialog" aria-modal="true" aria-label="Photo agrandie">
+  <button class="x" aria-label="Fermer">×</button>
+  <button class="nav prev" aria-label="Photo précédente">‹</button>
+  <img alt="">
+  <button class="nav next" aria-label="Photo suivante">›</button>
+  <div class="cap"><span></span> — Exemplaires <select aria-label="Nombre d'exemplaires"><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option></select></div>
+</div>
+<script>
+const C={"sel": "fdd8e8e9674ce2af9c07617344810d45", "iter": 300000, "prix": 3, "endpoint": "", "mail": "basketblanzat@gmail.com"};
+const $=id=>document.getElementById(id);
+const eur=v=>v.toFixed(2).replace('.',',')+' €';
+const hex=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');
+const unhex=h=>new Uint8Array(h.match(/../g).map(x=>parseInt(x,16)));
+const norm=s=>s.normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'');
+let KEY,DIR,M,sels=[],cache={};
+
+async function derive(code){
+  const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(norm(code)),'PBKDF2',false,['deriveBits']);
+  const bits=await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:unhex(C.sel),iterations:C.iter},base,384);
+  return {key:await crypto.subtle.importKey('raw',bits.slice(0,32),'AES-GCM',false,['decrypt']),dir:'d/'+hex(bits.slice(32))+'/'};
+}
+async function dec(name){
+  const r=await fetch(DIR+name);if(!r.ok)throw new Error('404');
+  const b=new Uint8Array(await r.arrayBuffer());
+  return crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},KEY,b.slice(12));
+}
+async function img(name){
+  if(!cache[name])cache[name]=dec(name).then(b=>URL.createObjectURL(new Blob([b],{type:'image/jpeg'})));
+  return cache[name];
+}
+
+// Connexion
+function lsay(t){$('lmsg').className='msg err';$('lmsg').innerHTML=t}
+async function login(code){
+  $('lbtn').disabled=true;$('lbtn').textContent='Vérification…';$('lmsg').className='msg';
+  try{
+    const d=await derive(code);KEY=d.key;DIR=d.dir;
+    M=JSON.parse(new TextDecoder().decode(await dec('m')));
+    try{sessionStorage.setItem('code',code)}catch(e){}
+    start();
+  }catch(e){lsay('Code incorrect. Vérifiez-le (majuscules, espaces et tirets ne comptent pas).');
+    try{sessionStorage.removeItem('code')}catch(e){}}
+  $('lbtn').disabled=false;$('lbtn').textContent='Voir les photos';
+}
+$('lf').addEventListener('submit',e=>{e.preventDefault();const c=$('code').value;if(c.trim())login(c)});
+$('out').onclick=()=>{try{sessionStorage.removeItem('code')}catch(e){};location.href=location.pathname};
+
+function start(){
+  $('login').classList.add('hidden');$('app').classList.remove('hidden');$('bar').classList.remove('hidden');$('out').classList.remove('hidden');
+  $('cat').textContent=M.categorie;$('cat').classList.remove('hidden');
+  $('titre').textContent='Photos de '+M.enfant;$('sous').textContent='FR Blanzat Basket · '+C.prix+' € la photo';
+  document.title='Photos de '+M.enfant+' – FR Blanzat Basket';
+  const opts=document.querySelector('#lb select').innerHTML;
+  $('grid').innerHTML=M.photos.map((p,k)=>`<div class="card" id="c${p.n}">
+    <button type="button" class="th load" data-i="${k}" aria-label="Agrandir la photo ${p.n}"><img alt="Photo ${p.n}"></button>
+    <div class="row"><b>Photo n°${p.n}</b><label>Exemplaires <select data-n="${p.n}" aria-label="Nombre d'exemplaires photo ${p.n}">${opts}</select></label></div></div>`).join('');
+  sels=[...document.querySelectorAll('.grid select')];
+  sels.forEach(s=>s.addEventListener('change',update));
+  document.querySelectorAll('.th').forEach(b=>b.addEventListener('click',()=>open_(+b.dataset.i)));
+  M.photos.forEach((p,k)=>img('t'+p.f).then(u=>{const b=document.querySelectorAll('.th')[k];b.querySelector('img').src=u;b.classList.remove('load')}));
+  update();
+}
+function lines(){return sels.map(s=>({n:+s.dataset.n,q:+s.value})).filter(x=>x.q>0)}
+function update(){
+  const L=lines(),nb=L.reduce((a,x)=>a+x.q,0),t=nb*C.prix;
+  sels.forEach(s=>$('c'+s.dataset.n).classList.toggle('on',+s.value>0));
+  $('nb').textContent=nb;$('tot').textContent=eur(t);$('tot2').textContent=eur(t);
+  $('recap').innerHTML=L.length?'<b>'+nb+' photo(s) :</b><ul>'+L.map(x=>'<li>Photo n°'+x.n+' × '+x.q+' = '+eur(x.q*C.prix)+'</li>').join('')+'</ul>'
+    :'Aucune photo sélectionnée pour l\'instant.';
+}
+
+// Visionneuse
+const lb=$('lb'),lbImg=lb.querySelector('img'),lbSel=lb.querySelector('.cap select'),lbCap=lb.querySelector('.cap span');
+let cur=0;
+function show(i){cur=(i+M.photos.length)%M.photos.length;const p=M.photos[cur],me=cur;
+  lbCap.textContent='Photo n°'+p.n+' / '+M.photos.length;lbSel.value=sels[cur].value;lbImg.alt='Photo n°'+p.n;
+  img('t'+p.f).then(u=>{if(cur===me&&!lbImg.dataset.big)lbImg.src=u});lbImg.dataset.big='';
+  img('g'+p.f).then(u=>{if(cur===me){lbImg.src=u;lbImg.dataset.big='1'}});
+  const nx=M.photos[(cur+1)%M.photos.length];img('g'+nx.f);}
+function open_(i){show(i);lb.classList.add('open');document.body.style.overflow='hidden'}
+function close_(){lb.classList.remove('open');document.body.style.overflow=''}
+lb.querySelector('.x').onclick=close_;
+lb.querySelector('.prev').onclick=()=>show(cur-1);
+lb.querySelector('.next').onclick=()=>show(cur+1);
+lb.addEventListener('click',e=>{if(e.target===lb)close_()});
+lbSel.onchange=()=>{sels[cur].value=lbSel.value;update()};
+document.addEventListener('keydown',e=>{if(!lb.classList.contains('open'))return;
+  if(e.key==='Escape')close_();if(e.key==='ArrowLeft')show(cur-1);if(e.key==='ArrowRight')show(cur+1)});
+let tx=null;lb.addEventListener('touchstart',e=>tx=e.touches[0].clientX,{passive:true});
+lb.addEventListener('touchend',e=>{if(tx===null)return;const dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>50)show(cur+(dx<0?1:-1));tx=null});
+
+// Commande
+const form=$('cmd'),msg=$('msg'),btn=$('send');
+function say(t,ok){msg.className='msg '+(ok?'ok':'err');msg.innerHTML=t}
+form.addEventListener('submit',async e=>{
+  e.preventDefault();
+  const L=lines(),nb=L.reduce((a,x)=>a+x.q,0);
+  if(!nb)return say('Veuillez choisir au moins une photo (liste « Exemplaires »).');
+  if(!form.parent.value.trim())return say('Merci d\'indiquer votre nom et prénom.');
+  if(!form.email.value||!form.email.checkValidity())return say('Merci d\'indiquer une adresse email valide.');
+  const r=form.querySelector('input[name=reglement]:checked');
+  if(!r)return say('Merci de choisir un mode de règlement.');
+  if(!C.endpoint)return say('Mode démonstration : la commande serait envoyée ici (adresse du script non configurée).',true);
+  const body=new URLSearchParams({enfant:M.enfant,categorie:M.categorie,parent:form.parent.value.trim(),
+    email:form.email.value.trim(),nbPhotos:nb,montant:(nb*C.prix).toFixed(2),reglement:r.value,website:form.website.value,
+    detail:L.map(x=>'Photo n°'+x.n+' ('+M.photos.find(p=>p.n===x.n).orig+') × '+x.q).join('\n')});
+  btn.disabled=true;btn.textContent='Envoi en cours…';
+  try{
+    const j=await (await fetch(C.endpoint,{method:'POST',body})).json();
+    if(!j.ok)throw new Error(j.error);
+    say('<b>Merci, votre commande est bien enregistrée !</b><br>Un récapitulatif vient d\'être envoyé à '+form.email.value.replace(/</g,'')+
+        ' (pensez à vérifier les courriers indésirables). Montant à régler : <b>'+eur(nb*C.prix)+'</b>.',true);
+    btn.textContent='Commande envoyée ✓';
+  }catch(err){btn.disabled=false;btn.textContent='Envoyer la commande';
+    say('L\'envoi a échoué. Réessayez dans un instant, ou écrivez au club : <a href="mailto:'+C.mail+'">'+C.mail+'</a>.')}
+});
+
+// Code mémorisé pendant la visite
+try{const c=sessionStorage.getItem('code');if(c)login(c)}catch(e){}
+</script>
+</body></html>
