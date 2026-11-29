@@ -77,7 +77,8 @@ footer{text-align:center;color:#888;font-size:.8rem;padding:20px}
 <section class="login" id="login">
   <img src="assets/logo.png" alt="">
   <h2>Photos de votre enfant</h2>
-  <p>Saisissez le <b>code personnel</b> transmis par le club.</p>
+  <p id="lintro">Saisissez le <b>code</b> transmis par le club avec votre lien.</p>
+  <p id="nolink" class="hidden"><b>Ouvrez le lien personnel</b> reçu du club (par email ou message) : il vous amènera directement sur la page de votre enfant.</p>
   <form id="lf"><input id="code" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Votre code" aria-label="Code d'accès">
   <button class="btn" id="lbtn">Voir les photos</button></form>
   <div class="msg" id="lmsg"></div>
@@ -122,10 +123,14 @@ const eur=v=>v.toFixed(2).replace('.',',')+' €';
 const hex=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');
 const unhex=h=>new Uint8Array(h.match(/../g).map(x=>parseInt(x,16)));
 const norm=s=>s.normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'');
-let KEY,DIR,M,sels=[],cache={};
+let KEY,DIR,M,sels=[],cache={},TOKEN='';
+{const m=location.hash.match(/k=([A-Za-z0-9_-]+)/);
+ if(m){TOKEN=m[1];try{if(sessionStorage.getItem('tok')!==TOKEN)sessionStorage.removeItem('code');sessionStorage.setItem('tok',TOKEN)}catch(e){}}
+ else{try{TOKEN=sessionStorage.getItem('tok')||''}catch(e){}}
+ if(!TOKEN){document.getElementById('lf').classList.add('hidden');document.getElementById('lintro').classList.add('hidden');document.getElementById('nolink').classList.remove('hidden')}}
 
 async function derive(code){
-  const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(norm(code)),'PBKDF2',false,['deriveBits']);
+  const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(TOKEN+':'+norm(code)),'PBKDF2',false,['deriveBits']);
   const bits=await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:unhex(C.sel),iterations:C.iter},base,384);
   return {key:await crypto.subtle.importKey('raw',bits.slice(0,32),'AES-GCM',false,['decrypt']),dir:'d/'+hex(bits.slice(32))+'/'};
 }
@@ -148,12 +153,12 @@ async function login(code){
     M=JSON.parse(new TextDecoder().decode(await dec('m')));
     try{sessionStorage.setItem('code',code)}catch(e){}
     start();
-  }catch(e){lsay('Code incorrect. Vérifiez-le (majuscules, espaces et tirets ne comptent pas).');
+  }catch(e){lsay('Code incorrect. Vérifiez le code, et que vous avez bien ouvert le lien reçu pour <b>cet enfant</b>.');
     try{sessionStorage.removeItem('code')}catch(e){}}
   $('lbtn').disabled=false;$('lbtn').textContent='Voir les photos';
 }
 $('lf').addEventListener('submit',e=>{e.preventDefault();const c=$('code').value;if(c.trim())login(c)});
-$('out').onclick=()=>{try{sessionStorage.removeItem('code')}catch(e){};location.href=location.pathname};
+$('out').onclick=()=>{try{sessionStorage.removeItem('code')}catch(e){};location.reload()};
 
 function start(){
   $('login').classList.add('hidden');$('app').classList.remove('hidden');$('bar').classList.remove('hidden');$('out').classList.remove('hidden');
